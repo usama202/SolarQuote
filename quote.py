@@ -302,9 +302,9 @@ def generate_quote(
         raise QuotationError(f"Missing catalogue category: {grounding_category}.")
     component_rows.append(_product_record(grounding.iloc[0], Decimal("1")))
 
-    # Installation Cost exists in catalog_items and LABOR_RATE_KW exists in
+    # Installation Cost exists in catalog_items and LABOR_RATE exists in
     # quote_standards. Use the standard only, never both.
-    labor_rate = _standard_value(standards, "LABOR_RATE_KW")
+    labor_rate = _standard_value(standards, "LABOR_RATE")
     labor_cost = _money(labor_rate * actual_capacity)
     component_rows.append({
         "category": "Installation Cost",
@@ -316,7 +316,7 @@ def generate_quote(
         "subtotal": _plain_number(labor_cost),
         "currency": "PKR",
         "warranty_yrs": None,
-        "notes": "Calculated using quote_standards.LABOR_RATE_KW; catalogue installation row not added again.",
+        "notes": "Calculated using quote_standards.LABOR_RATE; catalogue installation row not added again.",
     })
 
     net_metering_fee = Decimal("0")
